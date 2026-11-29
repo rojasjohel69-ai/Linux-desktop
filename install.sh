@@ -53,10 +53,11 @@ sudo pacman -S --needed --noconfirm "${utilidades[@]}"
 echo "[5/5] Enabling SDDM service"
 sudo systemctl enable sddm.service
 
-mkdir -p /home/testuser/.config/hypr
-cat > /home/testuser/.config/hypr/hyprland.lua << 'EOF'
-hl.on("hyprland.start", function()
-  hl.exec_cmd("noctalia")
+echo "[6/6] Configuring Hyprland autostart for Noctalia..."
+mkdir -p "$HOME/.config/hypr"
+cat > "$HOME/.config/hypr/hyprland.conf" << 'EOF'
+hl.bind("Hyprland.start", function()
+ hl.exec_md("noctalia")
 end)
 EOF   
 
