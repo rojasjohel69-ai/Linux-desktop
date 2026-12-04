@@ -1,0 +1,131 @@
+====== GUIDE OF INSTALL ======
+This is a guide to install and configure a setup as mine, you can use it to have a reference or follow the steps
+The format .txt it's better 'cause you can read it in any terminal, include a TTY; check the README.md to watch details and general info
+You can read this from your cellphone, another computer or another TTY
+To open a tty, you have to press Ctrl + Alt + F1 (tty1), Ctrl + Alt + F2 (tty2), every F it's for a tty; then you can read this guide from tty2
+and make the installation in the tty1. Clone this repository to get the material
+
+I left two ways, automatic or manual way and this guide explains both
+
+-- I. Manual 
+First of all, you should have Arch already installed in minimal mode with the firmare already installed two. Make sure you have the base
+Use this command. If you're beginner, follow the guide step by step
+
+$ pacman -Q linux-firmware
+
+You can also watch a list of your installed packages with this command:
+
+$ pacman -Q
+
+Arch gives you the option to install it. I recommend connect your computer with ethernet
+use a USB or a charger to share wifi and install Network Manager. It's important
+to check the firmware, it loads your drivers, wifi, bluetooth
+
+-- Set up the wifi
+
+Once you checked the firmware, execute this 
+
+$ sudo pacman -S networkmanager
+
+Then, ejecute this comnands to set the wifi easily
+
+$ sudo systemctl enable --now network manager #Enable Network service
+
+$ nmcli device wifi list #Show all connections
+
+$ nmcli device wifi connect "Red name" password "Your red password" #Connect to your wifi
+
+Once you have internet, check it with iproute2
+
+$ ip a  --or--  $ ip addr
+
+Install Network Manager applet too
+
+$ sudo pacman -S network-manager-applet
+
+This is a GUI version of Network Manager
+
+-- Graphic packages
+
+To build your desktop, you're gonna install Hyrpland and Noctalia. You can install another desktop anyway
+
+$ sudo pacman -S hyprland noctalia
+
+Hyprland is a window tilling manager, don't worry if you're a beginner, Noctalia gives you an interface with widgets and configuration
+Then, you'll install a launcher for applications, for Wayland you have wofi
+
+$ sudo pacman -S wofi
+
+Next, install SDDM for visual login and select an user if you have more than one
+
+$ sudo pacman -S sddm
+$ sudo systemctl enable sddm
+
+-- Extra packages 
+For a browser, you can use Firefox or Brave
+#To install Firefox
+
+$ sudo pacman -S firefox
+
+#To install Brave
+
+$ sudo pacman -S yay
+$ yay -S brave-bin
+
+#Other options to install
+
+$ sudo pacman -S vivaldi
+$ sudo pacman -S cromium
+$ yay -S opera
+
+I recomend Brave of Firefox, 'cause Chrome takes too much RAM. Once you installed your web browser, install a CLI as Kitty or Alacritty
+and a text editor like nano
+
+$ sudo pacman -S alacritty
+$ sudo pacman -S kitty
+$ sudo pacman -S nano
+
+-- Audio system
+For this section, install pipewire 
+
+$ sudo pacman -S pipewire-audio pipewire-alsa pipewire-pulse wireplumber
+
+To clean cache, use pacman-contrib and its command 
+
+$ sudo pacman -S pacman-contrib
+$ sudo paccache -rk2
+
+Once you've installed all the packages, update all the system
+
+$ sudo pacman -Syu
+$ sudo paccache -rk2 #To clean after installing
+$ reboot
+
+This will show the SDDM, then, the panel for Hyprland. Noctalia does not appear because you have to modify the settings
+Go to this location
+
+$ nano .config/hypr/hyprland.lua 
+
+If the location doesn't work, install nano 
+
+$ sudo pacman -S nano
+$ pacman -Q nano #To check it
+
+Then, copy this line into the Hyprland config
+
+> hl.on("hyprland.start", function()
+    hl.exec_cmd("noctalia")
+end)
+ 
+Press Ctrl + O, Enter to save, then press Ctrl + X to close it 
+
+--- II. Automatic 
+If you want to accelerate the installation, clone the repository and execute install.sh
+
+$ chmod +x install.sh #Gives permissions
+$ ./install.sh
+--Or--
+$ sudo bash ./install.sh
+
+The script install all the packages and enable SSDM service, alsog the Network Manager service. Once the script install all the packages
+copy the line of Noctalia and reboot
