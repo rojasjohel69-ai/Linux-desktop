@@ -47,12 +47,14 @@ utilidades=(
   git
   unzip
   playerctl
+  networkmanager
+  network-manager-applet
 )
 sudo pacman -S --needed --noconfirm "${utilidades[@]}"
 
 echo "[5/5] Enabling SDDM service"
 sudo systemctl enable sddm.service
-
+sudo systemctl enable --now network manager
 echo "[6/6] Configuring Hyprland autostart for Noctalia..."
 mkdir -p "$HOME/.config/hypr"
 cat > "$HOME/.config/hypr/hyprland.conf" << 'EOF'
